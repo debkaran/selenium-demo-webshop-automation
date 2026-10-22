@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "rag_agent1": "./rag/RAGAgentToReadDocFilesServer.ts:graph",
+    "rag_agent2": "./rag/chat.ts:graph"
+  },
+  "env": ".env"
+}
