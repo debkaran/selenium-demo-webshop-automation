@@ -1,0 +1,1 @@
+An AI-powered document assistant built with LangChain.js, TypeScript, and LangGraph. It uses Retrieval-Augmented Generation (RAG), vector search, and local Ollama models to retrieve relevant information from PDF documents and generate context-aware answers. The project also explores AI agents, tool integration, MCP, and local graph execution through LangGraph Studio.
