@@ -21,8 +21,10 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         cache: maven
+        cache-dependency-path: selenium-demo-webshop-automation/pom.xml
     - name: Running Test Automation Framework with Maven
-      run: mvn test -X -Dbrowser=chrome -DisHeadless=false
+      working-directory: selenium-demo-webshop-automation
+      run: mvn test -Dbrowser=chrome -DisHeadless=true
       
     - name: Upload Test Logs
       if: always()
@@ -31,7 +33,7 @@ jobs:
         # Artifact name
         name: Test logs
         # A file, directory or wildcard pattern that describes what to upload
-        path: logs/
+        path: selenium-demo-webshop-automation/logs/
 
     - name: Upload Screenshots as Artifacts
       if: always()
@@ -40,7 +42,7 @@ jobs:
         # Artifact name
         name: screenshots
         # A file, directory or wildcard pattern that describes what to upload
-        path: screenshots/
+        path: selenium-demo-webshop-automation/screenshots/
 
     - name: Upload HTML Report as Artifact
       if: always()
@@ -49,7 +51,7 @@ jobs:
         # Artifact name
         name: html-report
         # A file, directory or wildcard pattern that describes what to upload
-        path: report.html
+        path: selenium-demo-webshop-automation/report.html
 
     - name: Test Execution Status
       run: echo "Test Execution Completed"
@@ -59,8 +61,13 @@ jobs:
 
       run: | 
         mkdir -p public/extent-reports
-        cp -R report.html public/extent-reports/
-        cp -R screenshots/public/extent-reports/screenshots/
+        if [ -f selenium-demo-webshop-automation/report.html ]; then
+          cp -R selenium-demo-webshop-automation/report.html public/extent-reports/
+        fi
+        if [ -d selenium-demo-webshop-automation/screenshots ]; then
+          mkdir -p public/extent-reports/screenshots
+          cp -R selenium-demo-webshop-automation/screenshots/. public/extent-reports/screenshots/
+        fi
         ls -l
 
     - name: Deploy to GitHub Pages
