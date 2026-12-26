@@ -1,0 +1,30 @@
+package com.ui.tests;
+
+import static com.constants.Browser.CHROME;
+
+import org.apache.logging.log4j.Logger;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
+
+import com.ui.pages.HomePage;
+import com.utility.BrowserUtility;
+import com.utility.LoggerUtility;
+
+public class TestBase {
+
+	protected HomePage homePage;
+	private Logger logger = LoggerUtility.getLogger(this.getClass());
+
+	@Parameters({ "browser", "isHeadless" })
+	@BeforeMethod(description = "Load the Homepage of the website")
+	public void setup(@Optional("chrome") String browser, @Optional("true") boolean isHeadless) {
+		System.out.println("Browser is :" + browser);
+		logger.info("Load the home page of the website");
+		homePage = new HomePage(CHROME, isHeadless);
+	}
+
+	public BrowserUtility getInstance() {
+		return homePage;
+	}
+}
