@@ -1,0 +1,13 @@
+{
+	"environments": {
+		"DEV": {
+			"url": "https://automationexercise.com/"
+		},
+		"QA": {
+			"url": "https://automationexercise.com/"
+		},
+		"UAT": {
+			"url": "https://automationexercise.com/"
+		}
+	}
+}
