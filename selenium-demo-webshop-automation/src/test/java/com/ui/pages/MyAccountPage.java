@@ -1,7 +1,5 @@
 package com.ui.pages;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -16,7 +14,7 @@ public final class MyAccountPage extends BrowserUtility {
 	}
 
 	public String getUserName() throws InterruptedException {
-		Thread.sleep(Duration.ofSeconds(3));
+		Thread.sleep(3000);
 		return getVisibleText(USER_NAME_LOCATOR);
 	}
 }
