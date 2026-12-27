@@ -62,6 +62,18 @@ public final class Credentials {
 		return value;
 	}
 
+	/**
+	 * Like {@link #get(String)}, but returns the given default when the credential is not
+	 * set, instead of throwing. Use it only for values that are not secrets.
+	 */
+	public static String getOrDefault(String key, String defaultValue) {
+		try {
+			return get(key);
+		} catch (IllegalStateException e) {
+			return defaultValue;
+		}
+	}
+
 	/** Replaces every {{KEY}} placeholder in the text; other text is returned unchanged. */
 	public static String resolve(String text) {
 		if (text == null || !text.contains("{{")) {
