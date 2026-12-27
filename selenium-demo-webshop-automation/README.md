@@ -212,7 +212,7 @@ Browser drivers are downloaded automatically by Selenium Manager, so no manual d
 
 1. **Get the code**
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/debkaran/selenium-demo-webshop-automation.git
    cd selenium-demo-webshop-automation
    ```
 2. **Create your credentials file.** Tests log in with a test account, and the account details are never stored
