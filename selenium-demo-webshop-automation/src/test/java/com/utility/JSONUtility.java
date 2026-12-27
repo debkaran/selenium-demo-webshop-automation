@@ -8,8 +8,10 @@ import com.constants.Env;
 import com.google.gson.Gson;
 import com.ui.pojo.Config;
 
+/** Reads config/config.json. */
 public class JSONUtility {
 
+	/** @return the base URL configured for the given environment */
 	public static String readJson(Env env) {
 		Gson gson = new Gson();
 		File jsonFile = new File(System.getProperty("user.dir") + "/config/config.json");

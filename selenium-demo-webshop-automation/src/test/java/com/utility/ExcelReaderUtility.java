@@ -14,8 +14,14 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import com.ui.pojo.User;
 
+/** Reads login users from an Excel (.xlsx) file in the testdata folder. */
 public class ExcelReaderUtility {
 
+	/**
+	 * @param fileName .xlsx file inside testdata/ with a sheet named "LoginTestData"
+	 *                 (column A = email, column B = password, row 1 = header)
+	 * @return one User per data row, for use as a TestNG data provider
+	 */
 	public static Iterator<User> readExcelFile(String fileName) {
 		File xlsxFile = new File(System.getProperty("user.dir") + "/testdata/" + fileName);
 
@@ -26,7 +32,7 @@ public class ExcelReaderUtility {
 
 			XSSFSheet xssfSheet = xssfWorkbook.getSheet("LoginTestData");
 			Iterator<Row> iteratorRow = xssfSheet.iterator();
-			iteratorRow.next();
+			iteratorRow.next(); // skip the header row
 
 			while (iteratorRow.hasNext()) {
 				Row row = iteratorRow.next();

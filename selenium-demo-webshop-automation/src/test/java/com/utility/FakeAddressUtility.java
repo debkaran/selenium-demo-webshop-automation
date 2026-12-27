@@ -6,10 +6,12 @@ import java.util.Locale;
 import com.github.javafaker.Faker;
 import com.ui.pojo.AddressPOJO;
 
+/** Generates random test data with JavaFaker, so no real personal or card data is used. */
 public class FakeAddressUtility {
 
 	private static LocalDate localDate = LocalDate.now();
 
+	/** @return a random US address with name, company, phone and country */
 	public static AddressPOJO getFakeAddress() {
 
 		Faker faker = new Faker(Locale.US);
@@ -21,6 +23,7 @@ public class FakeAddressUtility {
 		return addressPojo;
 	}
 
+	/** @return a random card; the expiry is set to the current month and year so it is not expired */
 	public static AddressPOJO getFakeCardDetails() {
 
 		Faker faker = new Faker(Locale.US);

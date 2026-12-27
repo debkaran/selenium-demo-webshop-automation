@@ -1,12 +1,8 @@
 {
 	"data": [
 		{
-			"emailAddress": "sefal18150@beykoo.com",
-			"password": "pas$M0rd@9339"
-		},
-		{
-			"emailAddress": "sefal18150@beykoo.com",
-			"password": "pas$M0rd@9339"
+			"emailAddress": "{{VALID_EMAIL}}",
+			"password": "{{VALID_PASSWORD}}"
 		}
 	]
 }

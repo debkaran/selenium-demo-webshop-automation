@@ -1,0 +1,9 @@
+# secrets
+config/credentials.properties
+# build / run output
+target/
+test-output/
+logs/
+screenshots/
+report.html
+.DS_Store

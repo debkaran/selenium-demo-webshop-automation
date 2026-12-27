@@ -1,15 +1,16 @@
 package com.ui.pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 
 import com.ui.pojo.AddressPOJO;
 import com.utility.BrowserUtility;
 import com.utility.FakeAddressUtility;
 
+/** Last checkout step: card details and the order confirmation message. */
 public class PaymentPage extends BrowserUtility {
 
+	// Random fake card data generated for each page instance (never a real card)
 	private AddressPOJO fakeCardDetails;
 
 	public static final By PAY_AND_CONFIRM_ORDER_BUTTON_LOCATOR = By.id("submit");
@@ -21,15 +22,15 @@ public class PaymentPage extends BrowserUtility {
 	public static final By SUCCESS_MESSAGE_LOCATOR = By
 			.xpath("//p[text()='Congratulations! Your order has been confirmed!']");
 
+	/** Continues in the browser that is already open and prepares random fake card details. */
 	public PaymentPage(WebDriver driver) {
 		super(driver);
 		fakeCardDetails = FakeAddressUtility.getFakeCardDetails();
 	}
 
+	/** Types the fake card details into the payment form. */
 	public PaymentPage enterPaymentDetails() {
 
-		((JavascriptExecutor) getDriver()).executeScript(
-				"document.querySelectorAll('iframe[id^=\"aswift_\"], .adsbygoogle, #ad_position_box').forEach(el => el.remove());");
 
 		enterText(NAME_ON_CARD_TEXT_BOX_LOCATOR, fakeCardDetails.getNameOnCard());
 		enterText(CARD_NUMBER_TEXT_BOX_LOCATOR, fakeCardDetails.getCardNumber());
@@ -39,6 +40,11 @@ public class PaymentPage extends BrowserUtility {
 		return new PaymentPage(getDriver());
 	}
 
+	/**
+	 * Submits the order.
+	 *
+	 * @return the confirmation message, which the test compares with the expected text
+	 */
 	public String clickOnPayAndConfirmOrder() {
 
 		clickOn(PAY_AND_CONFIRM_ORDER_BUTTON_LOCATOR);
