@@ -15,7 +15,7 @@ parallel, write an Extent HTML report and keep a Log4j2 execution log.
 6. [Test scenarios](#test-scenarios)
 7. [Data-driven testing](#data-driven-testing)
 8. [Configuration](#configuration)
-9. [Getting started](#getting-started)
+9. [Getting started](#getting-started) (setup, run commands, IDE, CI)
 10. [Reports and logs](#reports-and-logs)
 11. [Extending the framework](#extending-the-framework)
 12. [Known limitations and improvement ideas](#known-limitations-and-improvement-ideas)
@@ -195,7 +195,57 @@ Paths are resolved from `user.dir`, so run Maven from the project root.
 
 ## Getting started
 
-**Prerequisites:** JDK 17, Maven 3.x, Google Chrome, internet access.
+### Setup (first time)
+
+**Prerequisites**
+
+| Tool | Version | Check with |
+|---|---|---|
+| JDK | 17 | `java -version` |
+| Maven | 3.x | `mvn -version` |
+| Browser | Google Chrome (default), or Firefox / Edge | open the browser once |
+| Internet access | needed for Maven dependencies, browser drivers and the site under test | |
+
+Browser drivers are downloaded automatically by Selenium Manager, so no manual driver setup is needed.
+
+**Steps**
+
+1. **Get the code**
+   ```bash
+   git clone <your-repository-url>
+   cd selenium-demo-webshop-automation
+   ```
+2. **Create your credentials file.** Tests log in with a test account, and the account details are never stored
+   in the code. Copy the template and fill it in:
+   ```bash
+   cp config/credentials.properties.example config/credentials.properties
+   ```
+   On Windows PowerShell use `Copy-Item config\credentials.properties.example config\credentials.properties`.
+   Then edit `config/credentials.properties`:
+
+   | Key | Meaning |
+   |---|---|
+   | `VALID_EMAIL` | email of a registered test account |
+   | `VALID_PASSWORD` | password of that account |
+   | `VALID_USERNAME` | the user name the site shows in its header after login (the tests compare against it) |
+   | `INVALID_PASSWORD` | optional; any wrong password for the invalid-login test |
+
+   `config/credentials.properties` is git-ignored. Use a throwaway test account, never a personal one. Instead
+   of the file you can set environment variables named `WEBSHOP_<KEY>` (for example `WEBSHOP_VALID_EMAIL`) or
+   pass `-Dwebshop.<KEY>=value`. Environment variables take priority over the file.
+3. **Download dependencies and check that it builds**
+   ```bash
+   mvn clean test-compile
+   ```
+4. **Choose what to run.** `testng.xml` lists the test classes that run. Remove or add `<class>` lines to
+   change the set.
+5. **Run the tests** with the commands below, then open `report.html`.
+
+If a login test fails with "Credential '...' is not set", step 2 is incomplete.
+
+### Run commands
+
+Run these from the project root.
 
 ```bash
 # run the suite defined in testng.xml (Chrome, visible browser)
@@ -215,7 +265,46 @@ mvn clean test-compile
 ```
 
 **In an IDE (Eclipse / IntelliJ):** import as an existing Maven project, then right-click `testng.xml` and run it
-as a TestNG suite. To run a single class, edit the `<classes>` list in `testng.xml`.
+as a TestNG suite. To run a single class, edit the `<classes>` list in `testng.xml`. Create
+`config/credentials.properties` first (see Setup), because the IDE does not read GitHub secrets.
+
+### Continuous integration (GitHub Actions)
+
+The workflow runs the suite headless and needs the same credentials as GitHub secrets.
+
+1. In the repository open **Settings > Secrets and variables > Actions > New repository secret**. Each secret has
+   a **Name** and a **Secret** (the value). Create:
+
+   | Name | Secret (value) |
+   |---|---|
+   | `WEBSHOP_VALID_EMAIL` | the test account email |
+   | `WEBSHOP_VALID_PASSWORD` | the test account password |
+   | `WEBSHOP_VALID_USERNAME` | the user name shown after login |
+   | `WEBSHOP_INVALID_PASSWORD` | optional wrong password |
+
+2. Pass them to the Maven step of the workflow file:
+   ```yaml
+   - name: Running Test Automation Framework with Maven
+     working-directory: selenium-demo-webshop-automation
+     run: mvn test -Dbrowser=chrome -DisHeadless=true
+     env:
+       WEBSHOP_VALID_EMAIL: ${{ secrets.WEBSHOP_VALID_EMAIL }}
+       WEBSHOP_VALID_PASSWORD: ${{ secrets.WEBSHOP_VALID_PASSWORD }}
+       WEBSHOP_VALID_USERNAME: ${{ secrets.WEBSHOP_VALID_USERNAME }}
+       WEBSHOP_INVALID_PASSWORD: ${{ secrets.WEBSHOP_INVALID_PASSWORD }}
+   ```
+3. Run the workflow from the **Actions** tab. Pull requests from forks do not receive secrets, so the login tests
+   cannot pass there.
+
+**Viewing the report from a CI run**
+
+- **Artifacts:** open the workflow run, scroll to **Artifacts** and download `html-report` (also `screenshots` and
+  `Test logs`).
+- **GitHub Pages:** if the workflow deploys the report, enable it under **Settings > Pages** (source: branch
+  `gh-pages`, folder `/ (root)`). The report is then at
+  `https://<github-user>.github.io/<repository>/report.html`.
+- A published Pages site can be public. Failure screenshots may show the logged-in page, so use a throwaway
+  test account.
 
 ## Reports and logs
 
