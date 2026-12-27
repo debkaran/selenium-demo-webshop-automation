@@ -3,6 +3,7 @@ package com.ui.tests;
 import static com.constants.Browser.CHROME;
 
 import org.apache.logging.log4j.Logger;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
@@ -28,8 +29,8 @@ public class TestBase {
 		return homePage;
 	}
 
-//	@AfterMethod(description = "Tear Down the browser")
-//	public void tearDown() {
-//		homePage.quit();
-//	}
+	@AfterMethod(description = "Tear Down the browser")
+	public void tearDown() {
+		homePage.quit();
+	}
 }
