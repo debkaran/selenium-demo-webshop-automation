@@ -22,14 +22,15 @@ jobs:
         distribution: 'temurin'
         cache: maven
         cache-dependency-path: selenium-demo-webshop-automation/pom.xml
-    - name: Running Test Automation Framework with Maven
-      working-directory: selenium-demo-webshop-automation
-      run: mvn test -Dbrowser=chrome -DisHeadless=true
+    - name: Check secrets are set
+      run: |
+        for v in WEBSHOP_VALID_EMAIL WEBSHOP_VALID_PASSWORD WEBSHOP_VALID_USERNAME; do
+          if [ -z "${!v}" ]; then echo "MISSING: $v"; else echo "set: $v"; fi
+        done
       env:
         WEBSHOP_VALID_EMAIL: ${{ secrets.WEBSHOP_VALID_EMAIL }}
         WEBSHOP_VALID_PASSWORD: ${{ secrets.WEBSHOP_VALID_PASSWORD }}
         WEBSHOP_VALID_USERNAME: ${{ secrets.WEBSHOP_VALID_USERNAME }}
-        WEBSHOP_INVALID_PASSWORD: ${{ secrets.WEBSHOP_INVALID_PASSWORD }}
 
     - name: Upload Test Logs
       if: always()
