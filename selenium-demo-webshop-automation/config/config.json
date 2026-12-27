@@ -1,10 +1,10 @@
 {
 	"environments": {
-		"DEV": {
+		"REG": {
 			"url": "https://automationexercise.com/"
 		},
 		"QA": {
-			"url": "https://automationexercise.com/"
+			"url": "https://demowebshop.tricentis.com"
 		},
 		"UAT": {
 			"url": "https://automationexercise.com/"

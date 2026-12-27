@@ -20,6 +20,6 @@ public class JSONUtility {
 			e.printStackTrace();
 		}
 		Config config = gson.fromJson(fileReader, Config.class);
-		return config.getEnvironments().get("QA").getUrl();
+		return config.getEnvironments().get(env.name()).getUrl();
 	}
 }

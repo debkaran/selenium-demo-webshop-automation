@@ -18,7 +18,7 @@ public class TestBase {
 
 	@Parameters({ "browser", "isHeadless" })
 	@BeforeMethod(description = "Load the Homepage of the website")
-	public void setup(@Optional("chrome") String browser, @Optional("true") boolean isHeadless) {
+	public void setup(@Optional("chrome") String browser, @Optional("false") boolean isHeadless) {
 		System.out.println("Browser is :" + browser);
 		logger.info("Load the home page of the website");
 		homePage = new HomePage(CHROME, isHeadless);
@@ -27,4 +27,9 @@ public class TestBase {
 	public BrowserUtility getInstance() {
 		return homePage;
 	}
+
+//	@AfterMethod(description = "Tear Down the browser")
+//	public void tearDown() {
+//		homePage.quit();
+//	}
 }
