@@ -77,3 +77,12 @@ jobs:
         folder: public/extent-reports/
         token: ${{secrets.TEMP}}
         clean: true
+
+    - name: Running Test Automation Framework with Maven
+      working-directory: selenium-demo-webshop-automation
+      run: mvn test -Dbrowser=chrome -DisHeadless=true
+      env:
+        WEBSHOP_VALID_EMAIL: ${{ secrets.WEBSHOP_VALID_EMAIL }}
+        WEBSHOP_VALID_PASSWORD: ${{ secrets.WEBSHOP_VALID_PASSWORD }}
+        WEBSHOP_VALID_USERNAME: ${{ secrets.WEBSHOP_VALID_USERNAME }}
+        WEBSHOP_INVALID_PASSWORD: ${{ secrets.WEBSHOP_INVALID_PASSWORD }}
